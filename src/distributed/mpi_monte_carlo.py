@@ -40,7 +40,17 @@ def main():
     # Combine hits from all processes
     total_hits = comm.reduce(local_hits, op=MPI.SUM, root=0)
 
-    end_time = MPI.Wtime()
+    local_elapsed = MPI.Wtime() - start_time
+
+    max_elapsed = comm.reduce(
+        local_elapsed,
+        op=MPI.MAX,
+        root=0
+    )
+
+       
+               
+      
 
     if rank == 0:
         estimated_area = (total_hits / total_points) * (width * height)
@@ -56,7 +66,7 @@ def main():
         print(f"Exact area: {exact_area}")
         print(f"Absolute error: {error:.2f}")
         print(f"Error percentage: {error_percentage:.4f}%")
-        print(f"Execution time: {end_time - start_time:.6f} seconds")
+        print(f"Execution time: {max_elapsed:.6f} seconds")
 
 
 if __name__ == "__main__":

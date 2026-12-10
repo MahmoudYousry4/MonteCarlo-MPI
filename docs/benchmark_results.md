@@ -12,7 +12,9 @@
 
 \- Total random points: 1,000,000
 
-\- MPI processes tested: 2, 3, and 6
+\- MPI processes tested: 1, 2, 4, and 6
+
+\- Number of runs per configuration: 3
 
 
 
@@ -46,11 +48,13 @@ Three experiments were performed for each process count.
 
 |---:|---:|---:|---:|---:|
 
-| 2 | 0.014818 | 0.025285 | 0.016112 | 0.018738 |
+| 1 | 0.045621 | 0.018470 | 0.025798 | 0.029963 |
 
-| 3 | 0.010502 | 0.021566 | 0.053654 | 0.028574 |
+| 2 | 0.016576 | 0.014112 | 0.014904 | 0.015197 |
 
-| 6 | 0.019272 | 0.048469 | 0.021003 | 0.029581 |
+| 4 | 0.024749 | 0.039243 | 0.020952 | 0.028315 |
+
+| 6 | 0.044341 | 0.054512 | 0.048899 | 0.049251 |
 
 
 
@@ -62,31 +66,47 @@ Three experiments were performed for each process count.
 
 |---:|---:|---:|---:|
 
+| 1 | 81,668.34 | 81,333 | 0.4123% |
+
 | 2 | 81,234.76 | 81,333 | 0.1208% |
 
-| 3 | 81,254.68 | 81,333 | 0.0963% |
+| 4 | 81,222.70 | 81,333 | 0.1356% |
 
 | 6 | 81,336.21 | 81,333 | 0.0039% |
 
 
 
-\## 5. Performance Analysis
+\## 5. Speedup Analysis
 
 
 
-The Serial implementation took 0.043366 seconds for one million random points.
+Speedup is calculated using the average execution time of one MPI process as the baseline.
 
 
 
-The MPI implementation with two processes achieved an average execution time of 0.018738 seconds.
+| Processes | Average Time (s) | Speedup |
+
+|---:|---:|---:|
+
+| 1 | 0.029963 | 1.00x |
+
+| 2 | 0.015197 | 1.97x |
+
+| 4 | 0.028315 | 1.06x |
+
+| 6 | 0.049251 | 0.61x |
 
 
 
-The measured speedup using two processes is approximately 2.31x.
+The best average performance was achieved using two MPI processes, with a speedup of approximately 1.97x.
 
 
 
-Increasing the number of MPI processes did not improve the average execution time in this Docker environment. Communication overhead and resource contention may affect the results.
+Using four processes provided only a small improvement, while six processes were slower than the one-process baseline.
+
+
+
+Communication overhead and Docker resource contention may explain why adding more processes did not always improve performance.
 
 
 
@@ -94,17 +114,17 @@ Increasing the number of MPI processes did not improve the average execution tim
 
 
 
-The project successfully implemented Monte Carlo area estimation using both Serial Python and MPI.
+The project successfully implemented Monte Carlo area estimation using Serial Python and MPI.
 
 
 
-The MPI implementation distributes random sampling among multiple processes and combines local hit counts using MPI Reduce.
+The MPI implementation distributes random sampling among processes and combines local hit counts using MPI Reduce.
 
 
 
-The experiments demonstrate that Monte Carlo accuracy generally improves with larger sample sizes, although individual random runs may produce different errors.
+The experiments show that estimation accuracy can vary with random sampling, while larger sample sizes generally provide more reliable estimates.
 
 
 
-The best average performance in our current experiments was achieved using two MPI processes.
+The benchmark results show that two MPI processes achieved the best average execution time in our Docker environment.
 

@@ -52,5 +52,29 @@ We will study how the number of random points affects estimation accuracy and ho
 
 \## Project Status
 
-Stage 1 - Serial and MPI Implementations Completed
+\- Stage 1: Serial implementation completed.
+
+\- Stage 2: Distributed MPI implementation and correctness testing completed.
+
+\- Stage 3: Benchmarking and speedup analysis completed.
+
+
+
+\## Benchmark Summary
+
+
+
+\- Image size: 512 x 512
+
+\- Random points: 1,000,000
+
+\- MPI processes tested: 1, 2, 4, and 6
+
+\- Best performance: 2 MPI processes
+
+\- Achieved speedup: 1.97x
+
+
+
+See `docs/benchmark\_results.md` for detailed results and `docs/speedup.png` for the speedup chart.
 
