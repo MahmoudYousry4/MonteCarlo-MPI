@@ -46,11 +46,11 @@ Individual Project
 
 \## Our Extension
 
-To be decided.
+We will study how the number of random points affects estimation accuracy and how the number of MPI processes affects execution time and speedup.
 
 
 
 \## Project Status
 
-Stage 0 - Repository Setup
+Stage 1 - Serial and MPI Implementations Completed
 
