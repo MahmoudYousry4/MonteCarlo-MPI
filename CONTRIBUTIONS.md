@@ -1,4 +1,4 @@
-\# Contributions
+\# Team Contributions
 
 
 
@@ -6,15 +6,49 @@
 
 
 
-| Name | Student ID | Contribution |
-
-|---|---|---|
-
-| Mahmoud Mohamed Yousry Saber | 26120230130918 | Project setup and implementation |
+\### Team Members
 
 
 
-\## Work Distribution
+| Name | Gmail |
 
-This project is being developed individually.
+|---|---|
+
+| Mahmoud Mohamed Yousry | mahmoudyousry1242@gmail.com |
+
+| Mohamed Hany Mahfouz | Mh2505299@gmail.com |
+
+| Mostafa Mohamed Abdelnaby | allamzeko@gmail.com |
+
+| Mohamed Elshafei | Mohamedalshafei88@gmail.com |
+
+| Youssef Gomaa | yoyogomaa9@gmail.com |
+
+
+
+\### Project Work
+
+
+
+This project was developed by a team of five students.
+
+
+
+The project includes:
+
+\- Project setup and repository organization.
+
+\- Serial Monte Carlo implementation.
+
+\- Distributed MPI implementation.
+
+\- Correctness testing.
+
+\- Performance benchmarking.
+
+\- Speedup analysis and documentation.
+
+
+
+\*\*Course:\*\* Distributed Computing
 
