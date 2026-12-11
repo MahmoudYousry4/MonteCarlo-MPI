@@ -1,80 +1,130 @@
-\# Monte Carlo Area Estimation using MPI
+# Monte Carlo Area Estimation using MPI
 
+## 1. Project Information
 
+- **Project Name:** Monte Carlo Area Estimation using MPI
+- **Course:** Distributed Computing
+- **Project Type:** Individual Project
+- **Programming Language:** Python
+- **Parallel Computing:** MPI (mpi4py)
 
-\## Project Overview
+## 2. Project Problem
 
-This project estimates the area of an irregular black shape in a black-and-white image using the Monte Carlo method.
+Estimating the area of irregular shapes in black-and-white images can be difficult using traditional mathematical formulas.
 
+For example, measuring the area of lakes, farmland, or irregular regions in scanned maps.
 
+This project uses the Monte Carlo method to estimate the area of a black shape inside an image by generating random points and counting how many points fall inside the black region.
 
-\## Problem
+## 3. Project Objectives
 
-Measuring irregular areas in images, such as lakes, farmland, and regions in scanned maps, where no simple mathematical formula exists.
+- Estimate the area of an irregular black shape.
+- Implement a serial Monte Carlo solution.
+- Implement a distributed MPI solution.
+- Compare estimated area with the exact pixel area.
+- Study accuracy and execution time.
+- Analyze speedup using different numbers of MPI processes.
 
+## 4. Course Concepts
 
+- Monte Carlo Simulation
+- Random Sampling
+- Distributed Computing
+- MPI Communication
+- MPI Reduce
+- Parallel Performance Analysis
+- Speedup
 
-\## Course Concepts
+## 5. Project Methodology
 
-\- Monte Carlo Simulation
+The program generates random points inside the image boundaries.
 
-\- Random Sampling
+Each process counts the points that fall inside the black shape.
 
-\- MPI Parallel Computing
+MPI Reduce combines the local counts from all processes.
 
-\- MPI\_Reduce
+The estimated area is calculated using:
 
+**Estimated Area = (Points Inside / Total Random Points) × Image Area**
 
+The estimated result is compared with the exact number of black pixels.
 
-\## Implementation
+## 6. Team Members
 
-\- Serial implementation
+| Name | Student ID | Role |
+|---|---|---|
+| Mahmoud Mohamed Yousry Saber | Your Student ID | Project Development and Implementation |
 
-\- Distributed MPI implementation
+**Project Type:** Individual Project
 
-\- Comparison between estimated area and exact black pixel count
+## 7. Project Implementation
 
-\- Performance and speedup evaluation
+The project contains:
 
+- **Serial Implementation:** A single-process Monte Carlo solution.
+- **MPI Implementation:** A distributed solution using multiple MPI processes.
+- **Correctness Test:** Compares serial and MPI results.
+- **Benchmarking:** Measures execution time with different process counts.
+- **Performance Analysis:** Calculates speedup and compares results.
 
+## 8. Our Extension
 
-\## Team
+We study how changing the number of MPI processes affects execution time and performance.
 
-Individual Project
+We test the program using:
 
+- 1 MPI process
+- 2 MPI processes
+- 4 MPI processes
+- 6 MPI processes
 
+We also compare the execution time and estimation error across different configurations.
 
-\## Our Extension
+## 9. Benchmark Results
 
-We will study how the number of random points affects estimation accuracy and how the number of MPI processes affects execution time and speedup.
+- Image Size: 512 × 512
+- Total Random Points: 1,000,000
+- Exact Area: 81,333 pixels
+- MPI Processes Tested: 1, 2, 4, 6
+- Best Performance: 2 MPI processes
+- Achieved Speedup: 1.97x
 
+Detailed results are available in:
 
+- `results.csv`
+- `docs/benchmark_results.md`
+- `docs/speedup.png`
 
-\## Project Status
+## 10. Project Status
 
-\- Stage 1: Serial implementation completed.
+- [x] Stage 0: Repository Setup
+- [x] Stage 1: Serial Implementation
+- [x] Stage 2: Distributed MPI Implementation
+- [x] Stage 3: Benchmarking and Performance Analysis
 
-\- Stage 2: Distributed MPI implementation and correctness testing completed.
+## 11. Repository Structure
 
-\- Stage 3: Benchmarking and speedup analysis completed.
+```text
+MonteCarlo-MPI/
+│
+├── config/
+├── data/
+│   └── sample/
+├── docs/
+│   ├── benchmark_results.md
+│   ├── speedup.png
+│   └── FAILURE_LOG.md
+├── src/
+│   ├── serial/
+│   ├── mpi/
+│   └── distributed/
+├── tests/
+├── benchmarks/
+├── results.csv
+├── CONTRIBUTIONS.md
+├── FAILURE_LOG.md
+└── README.md
+```
 
-
-
-\## Benchmark Summary
-
-
-
-\- Image size: 512 x 512
-
-\- Random points: 1,000,000
-
-\- MPI processes tested: 1, 2, 4, and 6
-
-\- Best performance: 2 MPI processes
-
-\- Achieved speedup: 1.97x
-
-
-
-See `docs/benchmark\_results.md` for detailed results and `docs/speedup.png` for the speedup chart.
-
+---
+**Distributed Computing Course Project**
