@@ -4,7 +4,7 @@
 
 - **Project Name:** Monte Carlo Area Estimation using MPI
 - **Course:** Distributed Computing
-- **Project Type:** Individual Project
+- **Project Type:** Team Project
 - **Programming Language:** Python
 - **Parallel Computing:** MPI (mpi4py)
 
@@ -21,7 +21,7 @@ This project uses the Monte Carlo method to estimate the area of a black shape i
 - Estimate the area of an irregular black shape.
 - Implement a serial Monte Carlo solution.
 - Implement a distributed MPI solution.
-- Compare estimated area with the exact pixel area.
+- Compare the estimated area with the exact pixel area.
 - Study accuracy and execution time.
 - Analyze speedup using different numbers of MPI processes.
 
@@ -39,7 +39,7 @@ This project uses the Monte Carlo method to estimate the area of a black shape i
 
 The program generates random points inside the image boundaries.
 
-Each process counts the points that fall inside the black shape.
+Each MPI process counts the points that fall inside the black shape.
 
 MPI Reduce combines the local counts from all processes.
 
@@ -51,11 +51,13 @@ The estimated result is compared with the exact number of black pixels.
 
 ## 6. Team Members
 
-| Name | Student ID | Role |
-|---|---|---|
-| Mahmoud Mohamed Yousry Saber | Your Student ID | Project Development and Implementation |
-
-**Project Type:** Individual Project
+| Name | Gmail |
+|---|---|
+| Mahmoud Mohamed Yousry | mahmoudyousry1242@gmail.com |
+| Mohamed Hany Mahfouz | Mh2505299@gmail.com |
+| Mostafa Mohamed Abdelnaby | allamzeko@gmail.com |
+| Mohamed Elshafei | Mohamedalshafei88@gmail.com |
+| Youssef Gomaa | yoyogomaa9@gmail.com |
 
 ## 7. Project Implementation
 
@@ -78,22 +80,26 @@ We test the program using:
 - 4 MPI processes
 - 6 MPI processes
 
-We also compare the execution time and estimation error across different configurations.
+We also compare execution time and estimation error across different configurations.
 
 ## 9. Benchmark Results
 
-- Image Size: 512 × 512
-- Total Random Points: 1,000,000
-- Exact Area: 81,333 pixels
-- MPI Processes Tested: 1, 2, 4, 6
-- Best Performance: 2 MPI processes
-- Achieved Speedup: 1.97x
+- **Image Size:** 512 × 512
+- **Total Random Points:** 1,000,000
+- **Exact Area:** 81,333 pixels
+- **MPI Processes Tested:** 1, 2, 4, 6
+- **Best Performance:** 2 MPI processes
+- **Achieved Speedup:** 1.97x
 
 Detailed results are available in:
 
 - `results.csv`
 - `docs/benchmark_results.md`
 - `docs/speedup.png`
+
+### Speedup Graph
+
+![Speedup Graph](docs/speedup.png)
 
 ## 10. Project Status
 
@@ -127,4 +133,5 @@ MonteCarlo-MPI/
 ```
 
 ---
+
 **Distributed Computing Course Project**
